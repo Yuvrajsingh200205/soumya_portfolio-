@@ -10,37 +10,63 @@
   }
 
   body {
-    background-color: #020617;
-    color: #E2E8F0;
     @apply font-sans antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
+  /* Light Mode - Clean Professional */
+  body {
+    background-color: #F8FAFC;
+    /* Soft White */
+    color: #1E293B;
+    /* Dark Slate */
+  }
+
+  /* Dark Mode - Sophisticated Navy */
   body.dark {
-    background-color: #020617;
+    background-color: #0F172A;
+    /* Deep Navy */
     color: #E2E8F0;
+    /* Light Slate */
   }
 }
 
 
 @layer components {
 
-  /* Glassmorphism effect */
+  /* Light Mode Cards */
   .glass {
-    background-color: rgba(2, 6, 23, 0.6);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(45, 212, 191, 0.2);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
   }
 
   .glass-card {
-    background-color: #020617;
-    border: 1px solid rgba(45, 212, 191, 0.3);
-    @apply rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    @apply rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300;
   }
 
   .glass-card:hover {
-    border-color: rgba(45, 212, 191, 0.5);
-    box-shadow: 0 0 30px rgba(45, 212, 191, 0.15);
+    border-color: rgba(20, 184, 166, 0.3);
+    box-shadow: 0 10px 40px rgba(20, 184, 166, 0.1);
+  }
+
+  /* Dark Mode Cards */
+  .dark .glass {
+    background-color: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(100, 116, 139, 0.2);
+  }
+
+  .dark .glass-card {
+    background-color: #1E293B;
+    border: 1px solid rgba(100, 116, 139, 0.2);
+  }
+
+  .dark .glass-card:hover {
+    border-color: rgba(20, 184, 166, 0.4);
+    box-shadow: 0 10px 40px rgba(20, 184, 166, 0.15);
   }
 
   /* Gradient backgrounds */
@@ -48,8 +74,9 @@
     @apply bg-gradient-to-r from-primary-500 to-accent-500;
   }
 
+  /* Light Mode Background */
   .gradient-bg {
-    background: linear-gradient(135deg, #020617 0%, #0a1628 50%, #020617 100%);
+    background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 50%, #E2E8F0 100%);
     position: relative;
   }
 
@@ -57,9 +84,19 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 20% 50%, rgba(45, 212, 191, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 50%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
     pointer-events: none;
+  }
+
+  /* Dark Mode Background */
+  .dark .gradient-bg {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+  }
+
+  .dark .gradient-bg::before {
+    background: radial-gradient(circle at 20% 50%, rgba(20, 184, 166, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
   }
 
   /* Button styles */
