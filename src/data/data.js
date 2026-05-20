@@ -89,44 +89,51 @@ export const experience = [
 ];
 
 export const projects = [
+ 
+    
     {
         id: 1,
-        title: "Property Listing Platform",
-        description: "Built a real estate platform with login, search, and listing modules.",
-        tech: ["Laravel", "MySQL", "System Design"],
+        title: "Orga EMS",
+        description: "Workflow planning and dashboard structuring for an enterprise management platform focused on operational efficiency and usability.",
+        tech: ["React", "Node.js", "PostgreSQL", "Dashboards"],
         features: [
-            "Improved search speed by 45% using indexed queries and backend optimization"
+            "Custom workflow builder for operational teams",
+            "Role-based dashboards with KPI tracking",
+            "Operational analytics and reporting",
+            "Usability-first designs to reduce onboarding time"
         ],
-        image: "/project-placeholder-1.jpg",
+        image: "/project-placeholder-4.jpg",
         github: "#",
-        demo: "#"
+        demo: "https://ems-self-seven.vercel.app/"
     },
     {
         id: 2,
-        title: ".exe to .apk Converter",
-        description: "Built a tool enabling Windows .exe apps to run on Android using SMALI and system-call mapping.",
-        tech: ["C++", "Python", "System Design"],
+        title: "BotBridge (suhtech.shop)",
+        description: "Contributed to product strategy and automation workflow design for an AI-powered customer engagement and business automation platform.",
+        tech: ["AI Automation", "Node.js", "OpenAI", "Integrations"],
         features: [
-            "Cross-platform compatibility",
-            "Efficient system-call mapping"
+            "Automated customer engagement and follow-up flows",
+            "Drag-and-drop automation builder",
+            "Analytics for automation performance",
+            "Integrations with CRM and messaging platforms"
         ],
-        image: "/project-placeholder-2.jpg",
+        image: "/project-placeholder-5.jpg",
         github: "#",
-        demo: "#"
+        demo: "https://suhtech.shop"
     },
     {
         id: 3,
-        title: "IoT Air Pollution Monitoring System",
-        description: "Developed sensor-based fire & pollution detection system with real-time alerting and GPS tracking.",
-        tech: ["Raspberry PI", "AWS", "System Design"],
+        title: "Skill Guru",
+        description: "Worked on onboarding flows and user experience design for an edtech platform focused on simplified and accessible learning journeys.",
+        tech: ["Figma", "React", "Accessibility", "Onboarding"],
         features: [
-            "Real-time sensor data monitoring",
-            "GPS tracking integration",
-            "Alert system for pollution levels"
+            "Streamlined, low-friction onboarding flows",
+            "Adaptive learning paths based on user progress",
+            "Accessibility improvements for wider reach"
         ],
-        image: "/project-placeholder-3.jpg",
+        image: "/project-placeholder-6.jpg",
         github: "#",
-        demo: "#"
+        demo: "https://www.suhtech.in/"
     }
 ];
 
@@ -135,7 +142,7 @@ export const education = [
         id: 1,
         institution: "IIT Patna",
         degree: "AI Agentic & Product Management",
-        duration: "Present",
+        duration: "May 2026",
         logo: "🎓"
     },
     {
