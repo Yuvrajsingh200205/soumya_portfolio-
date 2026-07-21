@@ -1,17 +1,25 @@
-# React + Vite
+# Soumya Sindhu — Product Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-ready Next.js 15 portfolio for product management, AI product, technical product and product strategy opportunities.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## React Compiler
+Open `http://localhost:3000`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Contact form
 
-## Expanding the ESLint configuration
+Create a Resend API key and set the values documented in `.env.example`. `CONTACT_FROM_EMAIL` must use a domain verified in Resend for production. The endpoint validates required fields, limits message length, uses a hidden honeypot, and sends replies to the submitted email.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# soumya_portfolio-
+## Deploy
+
+Import the repository into Vercel, add the environment variables, and deploy. Also set `NEXT_PUBLIC_SITE_URL` to the production origin so sitemap and canonical social metadata use the correct URL.
+
+## Content
+
+Portfolio facts are grounded in the supplied resume. Replace `public/soumya-sindhu-resume.txt` with the approved PDF and update the download link when the final designed resume is available.
