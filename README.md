@@ -18,7 +18,7 @@ Create a Resend API key and set the values documented in `.env.example`. `CONTAC
 
 ## Deploy
 
-Import the repository into Vercel, add the environment variables, and deploy. Also set `NEXT_PUBLIC_SITE_URL` to the production origin so sitemap and canonical social metadata use the correct URL.
+Import the repository into Vercel, add the environment variables, and deploy. The included `vercel.json` identifies the project as Next.js and uses `.next` as its build output. Also set `NEXT_PUBLIC_SITE_URL` to the production origin so sitemap and canonical social metadata use the correct URL.
 
 ## Content
 
