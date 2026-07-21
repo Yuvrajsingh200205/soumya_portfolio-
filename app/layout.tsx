@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const schema = { "@context": "https://schema.org", "@type": "Person", name: "Soumya Sindhu", jobTitle: "Product Manager", address: { "@type": "PostalAddress", addressLocality: "Noida", addressCountry: "IN" }, sameAs: ["https://linkedin.com/in/soumyasindhu", "https://github.com/soumyasindhu"] };
-  return <html lang="en" suppressHydrationWarning><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />{children}</body></html>;
+  return <html lang="en" data-theme="dark" suppressHydrationWarning><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />{children}</body></html>;
 }

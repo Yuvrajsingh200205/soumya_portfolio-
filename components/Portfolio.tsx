@@ -28,8 +28,11 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
 export default function Portfolio() {
   const [dark, setDark] = useState(true), [menu, setMenu] = useState(false), [palette, setPalette] = useState(false), [sent, setSent] = useState<"idle" | "loading" | "success" | "fallback" | "error">("idle");
   const { scrollYProgress } = useScroll(); const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
-  useEffect(() => { const saved = localStorage.getItem("theme"); setDark(saved ? saved === "dark" : !matchMedia("(prefers-color-scheme: light)").matches); }, []);
-  useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; localStorage.setItem("theme", dark ? "dark" : "light"); }, [dark]);
+  useEffect(() => {
+    const saved = localStorage.getItem("portfolio-theme-v2");
+    setDark(saved ? saved === "dark" : true);
+  }, []);
+  useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; localStorage.setItem("portfolio-theme-v2", dark ? "dark" : "light"); }, [dark]);
   useEffect(() => { const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); setPalette(v => !v); } if (e.key === "Escape") setPalette(false); }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
