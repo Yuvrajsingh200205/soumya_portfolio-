@@ -3,17 +3,13 @@
 import { FormEvent, useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ArrowUp, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Command, Download, Github, GraduationCap, LayoutDashboard, Linkedin, Mail, MapPin, Menu, Moon, Send, Sparkles, Sun, X, Zap } from "lucide-react";
+import ProjectShowcase from "./ProjectShowcase";
 
 const nav = ["about", "experience", "projects", "skills", "education", "contact"];
 const experience = [
   { company: "SUH Tech Pvt. Ltd.", role: "Product Manager", date: "Aug 2025 — Present", body: "Leading client discovery and end-to-end delivery across AI automation, EMS, and admin products.", bullets: ["Translate business goals into PRDs, user flows, wireframes and feature specifications", "Coordinate design, development and QA through sprint planning and task breakdowns", "Own UAT, quality checks and feedback-led workflow improvements"], tags: ["BotBridge", "Orga", "Dhanganga"] },
   { company: "Farmershop", role: "Full Stack Developer & QA Tester", date: "July 2025", body: "Combined responsive frontend delivery with structured product quality assurance.", bullets: ["Developed responsive React.js pages", "Identified UI/UX and API issues through manual and functional testing", "Created clear bug reports to accelerate resolution"], tags: ["React", "QA", "APIs"] },
   { company: "Rarity Metrix", role: "Full Stack Developer", date: "Sep 2024 — Feb 2025", body: "Built and improved e-commerce modules, dashboards and automation workflows.", bullets: ["Rebuilt e-commerce modules and integrated custom APIs", "Created full-stack features with React, Node.js and MongoDB", "Improved website performance and CI/CD workflow efficiency"], tags: ["E-commerce", "Node.js", "MongoDB"] },
-];
-const projects = [
-  { no: "01", title: "Property Listing Platform", label: "DISCOVERY TO DELIVERY", problem: "Help people find relevant property listings without slow, frustrating search.", solution: "A real-estate platform with authentication, search and listing modules backed by indexed queries.", impact: "45% faster search", role: "Product & engineering", tech: ["Laravel", "MySQL", "System Design"] },
-  { no: "02", title: ".exe to .apk Converter", label: "SYSTEMS PRODUCT", problem: "Windows applications are not natively usable on Android environments.", solution: "A compatibility concept using SMALI and system-call mapping to bridge platform differences.", impact: "Cross-platform compatibility", role: "Builder", tech: ["C++", "Python", "System Design"] },
-  { no: "03", title: "IoT Air Monitoring", label: "CONNECTED PRODUCT", problem: "Fire and pollution events need timely, location-aware visibility.", solution: "A sensor-based monitoring system with real-time alerts and GPS tracking.", impact: "Real-time alerts", role: "Product & engineering", tech: ["Raspberry Pi", "AWS", "IoT"] },
 ];
 const skillGroups = [
   ["Product", "PRDs", "User stories", "Roadmapping", "MoSCoW", "RICE", "Sprint planning", "User research", "A/B testing"],
@@ -67,7 +63,7 @@ export default function Portfolio() {
 
       <section id="experience" className="section"><Reveal><div className="section-tag">02 / EXPERIENCE</div><h2>From code to <span>product leadership.</span></h2><p className="section-intro">A technical foundation, evolved into end-to-end product ownership.</p></Reveal><div className="timeline">{experience.map((job, i) => <Reveal key={job.company} className="job"><div className="timeline-dot">{i+1}</div><div className="job-head"><div><span>{job.company}</span><h3>{job.role}</h3></div><time>{job.date}</time></div><p>{job.body}</p><ul>{job.bullets.map(x => <li key={x}><Check size={15}/>{x}</li>)}</ul><div className="tags">{job.tags.map(x => <span key={x}>{x}</span>)}</div></Reveal>)}</div></section>
 
-      <section id="projects" className="section projects"><Reveal><div className="section-tag">03 / SELECTED WORK</div><h2>Products built around<br/><span>real problems.</span></h2></Reveal><div className="project-list">{projects.map((p, i) => <Reveal key={p.title} className="project"><div className={`project-visual visual-${i}`}><span>{p.no}</span><div className="mock-window"><div/><div/><div/></div><Code2/></div><div className="project-content"><div className="project-label">{p.label}</div><h3>{p.title}</h3><dl><div><dt>Problem</dt><dd>{p.problem}</dd></div><div><dt>Solution</dt><dd>{p.solution}</dd></div></dl><div className="impact"><Sparkles/><div><small>PRODUCT OUTCOME</small><strong>{p.impact}</strong></div></div><div className="project-meta"><span>{p.role}</span>{p.tech.map(x=><span key={x}>{x}</span>)}</div></div></Reveal>)}</div><p className="project-note">Live demos and repositories are shared when available; no links are invented.</p></section>
+      <ProjectShowcase />
 
       <section id="skills" className="section"><Reveal><div className="section-tag">04 / CAPABILITIES</div><h2>A versatile <span>product toolkit.</span></h2></Reveal><div className="skill-grid">{skillGroups.map((g, i) => <Reveal key={g[0]} className="skill-card"><div className="skill-icon">{[<BriefcaseBusiness key="a"/>,<Sparkles key="b"/>,<Code2 key="c"/>,<LayoutDashboard key="d"/>][i]}</div><h3>{g[0]}</h3><div>{g.slice(1).map(x=><span key={x}>{x}</span>)}</div></Reveal>)}</div></section>
 
