@@ -62,6 +62,24 @@ const projectData: Project[] = [
   },
 ];
 
+const earlierProjects = [
+  {
+    no: "04", title: "Property Listing Platform", type: "DISCOVERY TO DELIVERY",
+    description: "A real-estate platform with authentication, fast property search, and structured listing modules backed by indexed queries.",
+    outcome: "45% faster search", stack: ["Laravel", "MySQL", "System Design"],
+  },
+  {
+    no: "05", title: ".exe to .apk Converter", type: "SYSTEMS PRODUCT",
+    description: "A cross-platform compatibility concept using SMALI and system-call mapping to bridge Windows applications and Android environments.",
+    outcome: "Compatibility research", stack: ["C++", "Python", "SMALI"],
+  },
+  {
+    no: "06", title: "IoT Air Monitoring", type: "CONNECTED PRODUCT",
+    description: "A sensor-based air and fire monitoring system with real-time alerts, location awareness, and GPS tracking.",
+    outcome: "Real-time alerts", stack: ["Raspberry Pi", "AWS", "IoT"],
+  },
+];
+
 function ProductPreview({ project, compact = false }: { project: Project; compact?: boolean }) {
   return <div className={`product-preview ${compact ? "compact" : ""}`} style={{ "--accent": project.accent, "--accent2": project.accent2 } as React.CSSProperties}>
     <div className="preview-chrome"><span/><span/><span/><small>{project.id}.product</small></div>
@@ -159,6 +177,24 @@ export default function ProjectShowcase() {
         </div>
         <div className="chapter-arrow"><ChevronRight/></div>
       </motion.article>)}
+    </div>
+    <div className="earlier-work">
+      <div className="earlier-head">
+        <div><span>MORE FROM THE ARCHIVE</span><h3>Earlier builds &<br/>technical explorations.</h3></div>
+        <p>Selected work that shaped my systems thinking, technical range, and approach to solving unfamiliar problems.</p>
+      </div>
+      <div className="earlier-list">
+        {earlierProjects.map((project, i) =>
+          <motion.article key={project.title} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}}>
+            <div className="earlier-index">{project.no}</div>
+            <div className="earlier-title"><small>{project.type}</small><h4>{project.title}</h4></div>
+            <p>{project.description}</p>
+            <div className="earlier-outcome"><small>OUTCOME</small><b>{project.outcome}</b></div>
+            <div className="earlier-tech">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
+            <ArrowRight className="earlier-arrow"/>
+          </motion.article>
+        )}
+      </div>
     </div>
     <div className="projects-close"><span>STRATEGY</span><i/><span>DESIGN</span><i/><span>ENGINEERING</span><i/><span>IMPACT</span></div>
     <AnimatePresence>{selected&&<CaseStudy project={selected} close={()=>setSelected(null)}/>}</AnimatePresence>
